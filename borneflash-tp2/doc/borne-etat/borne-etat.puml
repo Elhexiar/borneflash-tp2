@@ -1,0 +1,56 @@
+@startuml etatsBorne
+!theme aws-orange
+
+class SessionRecharge {
+  -idSession: string
+  -borne: Borne
+  -dateDebut: Date
+  -dateFin: Date
+  -quantiteKwh: number
+  -puissanceKw: number
+  -tarif: Tarif
+  +getId(): string
+  +getDateDebut(): Date
+  +getDateFin(): Date
+  +getQuantiteKwh(): number
+  +getPuissanceKw(): number
+  +getTarif(): Tarif
+  +getBorne(): Borne
+}
+
+class Borne {
+  -etat: EtatBorne
+  -sessionEnCours: SessionRecharge
+  +getEtat(): EtatBorne
+  +setEtat(etat: EtatBorne): void
+  +getSessionEnCours(): SessionRecharge
+  +setSessionEnCours(session: SessionRecharge): void
+  +demarrerSession(session: SessionRecharge): boolean
+  +terminerSession(): boolean
+}
+
+
+interface EtatBorne{
+    +demarrerSession(borne: Borne, session: SessionRecharge): boolean
+    +terminerSession(borne: Borne): boolean
+}
+
+class BorneEtatLibre implements EtatBorne{
+  +demarrerSession(borne: Borne, session: SessionRecharge): boolean
+  +terminerSession(borne: Borne): boolean
+}
+
+class BorneEtatOccupee implements EtatBorne{
+  +demarrerSession(borne: Borne, session: SessionRecharge): boolean
+  +terminerSession(borne: Borne): boolean
+}
+
+class BorneEtatHorsService implements EtatBorne{
+  +demarrerSession(borne: Borne, session: SessionRecharge): boolean
+  +terminerSession(borne: Borne): boolean
+}
+
+SessionRecharge --o Borne : uses
+Borne --* EtatBorne : has
+
+@enduml

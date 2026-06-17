@@ -1,0 +1,18 @@
+{
+  "name": "borneflash-tp2",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Squelette du TP 2 — Du diagramme au code (BorneFlash)",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.3",
+    "typescript": "^6.0.3"
+  }
+}
